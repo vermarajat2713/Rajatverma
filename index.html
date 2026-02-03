@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #FFB6C1; /* Light pink */
+            color: #FF1493; /* Deep pink for text */
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        .section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        #proposal {
+            display: flex;
+        }
+        #message {
+            display: none;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-top: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+        }
+        .buttons {
+            margin-top: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        button {
+            font-size: 1.5em;
+            padding: 20px 40px;
+            margin: 15px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            min-width: 200px;
+        }
+        @media (max-width: 768px) {
+            button {
+                font-size: 1.2em;
+                padding: 15px 30px;
+                min-width: 150px;
+            }
+        }
+        #yes {
+            background-color: #FF69B4; /* Hot pink */
+            color: white;
+        }
+        #yes:hover, #yes:active {
+            background-color: #FF1493;
+            transform: scale(1.1);
+        }
+        #no {
+            background-color: #FFC0CB; /* Pink */
+            color: #FF1493;
+            position: absolute;
+        }
+        #no:hover, #no:active {
+            animation: moveNo 0.5s infinite;
+        }
+        @keyframes moveNo {
+            0% { transform: translateY(0); }
+            25% { transform: translateY(-20px); }
+            50% { transform: translateY(0); }
+            75% { transform: translateY(20px); }
+            100% { transform: translateY(0); }
+        }
+        .message {
+            font-size: 1.5em;
+            margin: 20px;
+            max-width: 90%;
+            word-wrap: break-word;
+        }
+        @media (max-width: 768px) {
+            .message {
+                font-size: 1.2em;
+            }
+        }
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            color: #FF69B4;
+            animation: fall 5s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes fall {
+            0% { top: -10%; opacity: 1; }
+            100% { top: 110%; opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div id="proposal" class="section">
+        <h1>Will You Be My Valentine? 💖</h1>
+        <div class="buttons">
+            <button id="yes">YES 😍</button>
+            <button id="no">NO 😏</button>
+        </div>
+    </div>
+    <div id="message" class="section">
+        <h1>Yay! 💖</h1>
+        <div class="message">
+            I know tum pyaar karti ho mere se I LOVE YOUUUU TOOOO 😏❤️💋
+        </div>
+    </div>
+
+    <script>
+        const proposal = document.getElementById('proposal');
+        const message = document.getElementById('message');
+        const yesBtn = document.getElementById('yes');
+        const noBtn = document.getElementById('no');
+
+        // YES button click - show message section
+        yesBtn.addEventListener('click', () => {
+            proposal.style.display = 'none';
+            message.style.display = 'flex';
+        });
+
+        // NO button - move on hover (desktop) or touch (mobile), stay within screen
+        function moveNoButton() {
+            const buttonWidth = noBtn.offsetWidth;
+            const buttonHeight = noBtn.offsetHeight;
+            const maxX = window.innerWidth - buttonWidth;
+            const maxY = window.innerHeight - buttonHeight;
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+
+        noBtn.addEventListener('mouseover', moveNoButton); // Desktop hover
+        noBtn.addEventListener('touchstart', moveNoButton); // Mobile touch
+
+        // Create falling hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // Generate hearts every 300ms
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
